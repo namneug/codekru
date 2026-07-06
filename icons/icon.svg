@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- พื้นหลัง -->
+  <rect width="512" height="512" rx="110" fill="#6a5ae0"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="#8b7cf5"/>
+  <!-- หมวกบัณฑิต -->
+  <polygon points="256,64 420,128 256,192 92,128" fill="#3b3663"/>
+  <rect x="188" y="160" width="136" height="34" rx="17" fill="#2e2a52"/>
+  <path d="M256 64 Q356 74 384 116" stroke="#ffd166" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <circle cx="384" cy="130" r="14" fill="#ffd166"/>
+  <rect x="377" y="140" width="14" height="34" rx="7" fill="#ffb703"/>
+  <!-- หน้าหุ่นยนต์ -->
+  <rect x="116" y="196" width="280" height="220" rx="76" fill="#ffffff"/>
+  <!-- หู -->
+  <rect x="84" y="264" width="32" height="84" rx="16" fill="#4d3fb8"/>
+  <rect x="396" y="264" width="32" height="84" rx="16" fill="#4d3fb8"/>
+  <!-- ตา -->
+  <circle cx="200" cy="288" r="30" fill="#333a56"/>
+  <circle cx="312" cy="288" r="30" fill="#333a56"/>
+  <circle cx="210" cy="278" r="10" fill="#ffffff"/>
+  <circle cx="322" cy="278" r="10" fill="#ffffff"/>
+  <!-- แก้ม -->
+  <circle cx="152" cy="330" r="20" fill="#ffb3c1"/>
+  <circle cx="360" cy="330" r="20" fill="#ffb3c1"/>
+  <!-- ยิ้ม -->
+  <path d="M216 342 Q256 376 296 342" stroke="#333a56" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <!-- สัญลักษณ์โค้ด -->
+  <text x="256" y="472" font-family="monospace" font-size="52" font-weight="bold" fill="#ffd166" text-anchor="middle">&lt;/&gt;</text>
+</svg>

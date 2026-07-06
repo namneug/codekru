@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="CodeKru (โค้ดครู) เกมเพื่อการศึกษา ฝึกแนวคิดเชิงคำนวณ 4 เสาหลัก สำหรับนักศึกษาครู">
+  <meta name="theme-color" content="#6a5ae0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="CodeKru">
+  <title>CodeKru (โค้ดครู) — เกมฝึกแนวคิดเชิงคำนวณ</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ก้อนเมฆลอยพื้นหลัง -->
+  <div class="clouds" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+  </div>
+
+  <div id="app">
+    <header id="topbar" class="topbar hidden">
+      <button id="btn-back" class="btn-icon" aria-label="ย้อนกลับ">◀</button>
+      <div id="topbar-title" class="topbar-title">CodeKru</div>
+      <div id="topbar-score" class="score-chip" title="คะแนนรวม">⭐ 0</div>
+    </header>
+
+    <main id="screens"></main>
+  </div>
+
+  <!-- มาสคอต "น้องโค้ดดี้" (SVG วาดเอง ไม่ใช้ไฟล์ภาพภายนอก) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="mascot" viewBox="0 0 200 225">
+        <!-- เงา -->
+        <ellipse cx="100" cy="214" rx="56" ry="9" fill="rgba(80,60,140,.15)"/>
+        <!-- แขน -->
+        <rect x="18" y="128" width="34" height="16" rx="8" fill="#8b7cf5" transform="rotate(18 35 136)"/>
+        <rect x="148" y="128" width="34" height="16" rx="8" fill="#8b7cf5" transform="rotate(-18 165 136)"/>
+        <circle cx="22" cy="143" r="10" fill="#ffd166"/>
+        <circle cx="178" cy="143" r="10" fill="#ffd166"/>
+        <!-- ขา -->
+        <rect x="66" y="196" width="27" height="16" rx="8" fill="#4d3fb8"/>
+        <rect x="107" y="196" width="27" height="16" rx="8" fill="#4d3fb8"/>
+        <!-- หู -->
+        <rect x="22" y="92" width="16" height="34" rx="8" fill="#6a5ae0"/>
+        <rect x="162" y="92" width="16" height="34" rx="8" fill="#6a5ae0"/>
+        <!-- ตัว -->
+        <rect x="36" y="52" width="128" height="150" rx="44" fill="#8b7cf5"/>
+        <!-- ท้อง -->
+        <rect x="62" y="152" width="76" height="42" rx="21" fill="#6a5ae0"/>
+        <circle cx="100" cy="173" r="11" fill="#ffd166"/>
+        <path d="M96 171 l3 3 l6 -6" stroke="#6a5ae0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- หน้าจอใบหน้า -->
+        <rect x="52" y="72" width="96" height="68" rx="30" fill="#ffffff"/>
+        <!-- ตา -->
+        <circle cx="81" cy="102" r="10.5" fill="#333a56"/>
+        <circle cx="119" cy="102" r="10.5" fill="#333a56"/>
+        <circle cx="84.5" cy="98.5" r="3.5" fill="#ffffff"/>
+        <circle cx="122.5" cy="98.5" r="3.5" fill="#ffffff"/>
+        <!-- แก้ม -->
+        <circle cx="64" cy="116" r="7" fill="#ffb3c1"/>
+        <circle cx="136" cy="116" r="7" fill="#ffb3c1"/>
+        <!-- ยิ้ม -->
+        <path d="M87 119 Q100 130 113 119" stroke="#333a56" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <!-- หมวกบัณฑิต -->
+        <polygon points="100,14 168,40 100,66 32,40" fill="#3b3663"/>
+        <rect x="72" y="52" width="56" height="14" rx="7" fill="#2e2a52"/>
+        <path d="M100 14 Q140 18 152 34" stroke="#ffd166" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="152" cy="40" r="6" fill="#ffd166"/>
+        <rect x="149" y="44" width="6" height="14" rx="3" fill="#ffb703"/>
+      </symbol>
+
+      <!-- มาสคอตแบบมินิ (ใช้ในตารางด่าน 4) -->
+      <symbol id="mascot-mini" viewBox="0 0 100 100">
+        <circle cx="50" cy="52" r="38" fill="#8b7cf5"/>
+        <rect x="24" y="36" width="52" height="36" rx="16" fill="#fff"/>
+        <circle cx="40" cy="52" r="6" fill="#333a56"/>
+        <circle cx="60" cy="52" r="6" fill="#333a56"/>
+        <circle cx="42" cy="50" r="2" fill="#fff"/>
+        <circle cx="62" cy="50" r="2" fill="#fff"/>
+        <path d="M43 61 Q50 67 57 61" stroke="#333a56" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- ลูกศรบอกทิศ (ชี้ขวา) -->
+        <polygon points="88,52 72,42 72,62" fill="#ff8fab"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <script src="js/data.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
